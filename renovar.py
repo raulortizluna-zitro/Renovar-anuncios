@@ -61,8 +61,12 @@ def main():
                     pausa(3, 7)
             print(f"Listo. Renovados: {renovados}/{total}")
             page.screenshot(path="resultado.png", full_page=True)
-        except Exception as e:
+                except Exception as e:
             print("ERROR:", e)
+            print("URL:", page.url)
+            print("TITLE:", page.title())
+            print("TEXTO:", page.inner_text("body")[:600].replace("\n", " | "))
+            print("INPUTS:", page.eval_on_selector_all("input", "els => els.map(e => e.type + ':' + (e.name||e.id))"))
             page.screenshot(path="error.png", full_page=True)
             sys.exit(1)
         finally:
